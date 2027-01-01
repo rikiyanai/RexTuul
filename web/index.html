@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Turn a picture into a REXPaint XP file in the browser, or an XP file into a PNG.">
+  <meta name="theme-color" content="#0c0c0c">
+  <title>RexTuul</title>
+  <link rel="icon" href="data:,">
+  <!-- rextuul.py, run as it is. python3 build_web.py adds it and Python for the browser. -->
+  <style>
+    html { background: #0c0c0c; color: #d0d0d0; color-scheme: dark; -webkit-text-size-adjust: none; }
+    body {
+      margin: 0; padding: 12px max(12px, env(safe-area-inset-left)) 40px;
+      font: 14px/1.4 Menlo, "DejaVu Sans Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+    }
+    h1 { display: inline; margin: 0 1em 0 0; font-size: 1em; }
+    header p { display: inline; margin: 0; }
+    header p + p { display: block; margin: 8px 0 12px; }
+    a { color: #ff5a5a; }
+    form, fieldset { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0; padding: 0; border: 0; }
+    fieldset:disabled { opacity: .4; }
+    button, select, input {
+      font: inherit; color: inherit; background: #1d1d1d; border: 1px solid #666; border-radius: 0;
+      min-height: 36px; box-sizing: border-box; padding: 4px 10px; margin: 0;
+    }
+    input[type="number"] { width: 5.5em; }
+    :focus-visible { outline: 2px solid #ff5a5a; outline-offset: 1px; }
+    #run { margin: 14px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+    #status { margin: 0; min-height: 1.4em; }
+    #screen { margin: 10px 0 0; font: inherit; line-height: var(--h); font-variant-ligatures: none; }
+    #screen div { white-space: pre; height: var(--h); }
+    #screen span { display: inline-block; height: var(--h); vertical-align: top; overflow: hidden; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RexTuul</h1>
+    <p><a href="https://github.com/rikiyanai/RexTuul">GitHub repository</a>
+      · <a href="https://github.com/rikiyanai">GitHub profile</a></p>
+    <p>Turns a picture into a REXPaint XP file, and an XP file into a PNG. Your files stay on this device.</p>
+  </header>
+  <form onsubmit="return false">
+    <select id="sample" aria-label="Sample picture">
+      <option value="" hidden>Your file</option>
+      <option value="samples/blackletter.png" selected>Blackletter logo</option>
+      <option value="samples/eyes.png">Eyes logo</option>
+      <option value="samples/stripes.png">Striped logo</option>
+      <option value="samples/round.png">Round logo</option>
+      <option value="samples/player.xp">Player sprite (XP)</option>
+    </select>
+    <button type="button" id="open">Open a file</button>
+    <input type="file" id="file" accept="image/*,.xp" hidden>
+    <fieldset id="settings">
+      <label>Width <input type="number" id="width" min="4" max="200" value="80" inputmode="numeric"></label>
+      <label>Dither
+        <select id="dither">
+          <option value="0">0, flat</option>
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5, most</option>
+          <option value="floyd">Floyd Steinberg</option>
+        </select>
+      </label>
+    </fieldset>
+    <button type="button" id="save" disabled>Save XP</button>
+  </form>
+  <pre id="run"><span id="command"></span>
+<span id="said"></span></pre>
+  <p id="status" role="status">Loading…</p>
+  <pre id="screen" aria-label="The result, then the original, as the terminal viewer shows them"></pre>
+  <noscript>The demo needs JavaScript.</noscript>
+  <script type="module" src="page.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # RexTuul
 
+**[Try demo in the browser](https://rikiworld.com/RexTuul/)**
+
 ![RexTuul Demo](demo.gif)
 
 Zero-dependency PNG <-> REXPaint (.xp) batch converter and TUI viewer.
@@ -57,6 +59,18 @@ python3 rextuul.py ./dir/ -W 80
 | Mouse wheel | Previous / next image |
 | `g` / `G` | Jump to top / bottom |
 | `q` / `Ctrl+C` | Quit |
+
+## Browser demo
+
+The demo runs `rextuul.py` itself, unchanged, with [Pyodide](https://pyodide.org). Your files stay on your device.
+Pictures larger than 512 pixels are made smaller first, and other picture types are turned into PNG.
+
+```sh
+python3 build_web.py site
+python3 -m http.server -d site
+```
+
+Then open http://localhost:8000/.
 
 ## License
 
